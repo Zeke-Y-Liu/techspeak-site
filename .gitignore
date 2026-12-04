@@ -9,3 +9,6 @@ node_modules/
 coverage/
 __pycache__/
 *.pyc
+
+# Local E2E / ASR working directory (not part of the published site)
+.e2e/
