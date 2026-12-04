@@ -11,7 +11,7 @@
 | 音频时长 | 278.4s（4 分 38 秒，mp3 1,113,936B / 16kHz mono 32kbps；由完整 3543.1s 音源裁切） |
 | 句子规模 | 57 句 / 768 词 / 语音跨度 277.69s / 实测语速 165.9 wpm → 目标语速 176 wpm |
 | 测试日期 | 2026-12-05 |
-| 结论 | npm test 71/71 全绿；本地 E2E 184/184；CI 绿；线上资产核验通过；线上 E2E 待填 |
+| 结论 | npm test 71/71 全绿；本地 E2E 184/184；CI 绿；线上资产核验通过；线上 E2E 184/184 ✅ |
 
 ---
 
@@ -119,9 +119,9 @@
 | 零 console 1 | 无控制台错误（favicon 404 按既有规则过滤） | 全过 |
 | 全局 2 | 素材数=7、总句数=530（66+59+149+65+57+78+56） | 全过 |
 
-### 5.3 线上结果
+### 5.3 线上结果：184/184 ✅
 
-待 E2E 完成后填写。
+同一脚本对 `https://zeke-y-liu.github.io/techspeak-site` 运行（代理出网 + 每素材 6 路 Range 预热 + seek 慢路径兜底），7 素材 ×26 + 全局 2 全部通过；全局素材数=7、总句数=530。新素材线上定位探针同样为第 9 句 26.09s、第 24 句 90.91s。
 
 ## 6. 部署与线上验收
 
@@ -131,12 +131,12 @@
 | main 合入 | c23f51f..79c792d（JSON + video-data.js + mp3）✅ |
 | GitHub Actions | run 47383497936 completed / success（Regression & security tests + Deploy to GitHub Pages）✅ |
 | 线上资产 | `media/musk-god-coded-2026.mp3` 200，Content-Length 1,113,936B；Range GET 206 + `Content-Range: bytes 0-1023/1113936`；`video-data.js` 含新 id ✅ |
-| 线上 E2E | 待填 |
+| 线上 E2E | 184/184 全过 ✅（同一脚本、同一断言） |
 
 线上地址：https://zeke-y-liu.github.io/techspeak-site/#/vpractice/musk-god-coded-2026
 
 ## 7. 结论
 
-- 第 7 批视频素材（马斯克 God Coded 首期对谈精选）全流程导入：57 句词级时间戳、71/71 单测、本地 E2E 184/184、CI 绿、线上资产核验通过。
+- 第 7 批视频素材（马斯克 God Coded 首期对谈精选）全流程导入：57 句词级时间戳、71/71 单测、本地与线上 E2E 均 184/184、CI 绿、线上资产核验通过。
 - 素材库现为 **7 素材 / 530 句**；本批新增约 4.6 分钟精选原声。
 - 管线改动均在未跟踪/已忽略的 `.e2e/` 工作目录，未进入 main 的站点部署产物；main 仍只接收素材 JSON、`video-data.js` 与 mp3 三件套。
